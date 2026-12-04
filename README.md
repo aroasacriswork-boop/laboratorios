@@ -1,32 +1,21 @@
 # 🧪 Laboratorios de ciberseguridad
 
-Aquí documento mi evolución en ciberseguridad: laboratorios resueltos, investigaciones y casos prácticos de **SOC** y **pentesting**.
+Aquí documento mi aprendizaje en ciberseguridad: el montaje de mi laboratorio y, poco a poco, los writeups de los retos que voy resolviendo. Me estoy preparando la certificación eJPTv2.
 
-> ⚖️ Todo el contenido de este repositorio se ha realizado en laboratorios propios o en plataformas que lo autorizan. En plataformas como Hack The Box solo publico máquinas retiradas.
+> ⚖️ Todo el contenido se ha hecho en laboratorios propios o en plataformas que lo autorizan. De Hack The Box solo publico máquinas retiradas.
 
-## 📁 Estructura
+## Contenido
 
 | Carpeta | Contenido |
 |---|---|
-| [01-evolucion](01-evolucion) | Registro de mi aprendizaje: qué estudio, qué consigo y qué me queda por aprender |
-| [02-laboratorios-resueltos](02-laboratorios-resueltos) | Writeups paso a paso de labs y máquinas |
-| [03-investigaciones](03-investigaciones) | Análisis de incidentes, vulnerabilidades y amenazas reales |
-| [04-casos-soc](04-casos-soc) | Análisis de tráfico y logs para detectar amenazas |
+| [00-homelab](00-homelab) | Montaje de mi laboratorio: pfSense, Kali y Metasploitable2 en una red segmentada |
 
-## ✍️ Cómo documento cada laboratorio
+Iré añadiendo más secciones (writeups de laboratorios, investigaciones, casos SOC) según las vaya completando.
 
-Todos los writeups siguen la misma [plantilla](plantilla-writeup.md):
-
-1. **Objetivo** del laboratorio
-2. **Reconocimiento y enumeración**
-3. **Explotación** y post-explotación
-4. **Visión Blue Team:** cómo se podría detectar y prevenir el ataque
-5. **Lecciones aprendidas**
-
-## 🧰 Herramientas habituales
+## Herramientas habituales
 
 Kali Linux · Nmap · Wireshark · Burp Suite · Metasploit · Bash
 
-## 📫 Contacto
+## Contacto
 
-[LinkedIn](https://www.linkedin.com/in/aroa-solaz-sacristan-15b939410) · [Perfil de GitHub](https://github.com/aroasacriswork-boop)
+[LinkedIn](https://www.linkedin.com/in/aroa-solaz-sacristan-15b939410) · [GitHub](https://github.com/aroasacriswork-boop)
