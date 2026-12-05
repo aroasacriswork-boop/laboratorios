@@ -9,6 +9,7 @@ Aquí documento mi aprendizaje en ciberseguridad: el montaje de mi laboratorio y
 | Carpeta | Contenido |
 |---|---|
 | [00-homelab](00-homelab) | Montaje de mi laboratorio: pfSense, Kali y Metasploitable2 en una red segmentada |
+| [01-pentest-metasploitable2](01-pentest-metasploitable2) | Pentest completo de Metasploitable2: 17 hallazgos, explotación y remediación (writeup técnico, ES/EN) |
 
 Iré añadiendo más secciones (writeups de laboratorios, investigaciones, casos SOC) según las vaya completando.
 
