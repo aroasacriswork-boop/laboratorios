@@ -23,9 +23,11 @@ Lo importante es que la red de víctimas está aislada. Solo se llega a ella des
 | pfSense | Router y firewall | FreeBSD (pfSense CE 2.9.2) |
 | Kali Linux | La atacante | Kali Rolling |
 | Metasploitable2 | La víctima, vulnerable a propósito | Ubuntu 8.04 |
-| Windows (pendiente) | Segunda víctima | Windows 11 |
+| Windows Server (DC) | Controlador de dominio para el laboratorio de Active Directory | Windows Server 2022 |
 
 Todo corre en VirtualBox, sobre mi portátil con Windows (i7-9750H y 8 GB de RAM). Con 8 GB voy algo justa, así que no tengo las cuatro encendidas a la vez.
+
+El equipo Windows Server lo monté como **controlador de dominio** para un proyecto aparte de **Active Directory**, en su propia red solo-anfitrión aislada (separada de la segmentación de pfSense). Lo documento en detalle en [03-active-directory-lab](../03-active-directory-lab).
 
 ## Direccionamiento
 
@@ -83,13 +85,6 @@ Para mí esta ha sido la parte que más me ha enseñado. La dejo apuntada por si
 ## Lo que he aprendido
 
 Sobre todo, cómo se monta y se segmenta una red con un firewall, y por qué separar las máquinas importa tanto. El "bloquea todo por defecto" y el firewall con estado los entendí aquí de verdad, no solo en teoría. También la diferencia entre la configuración de una máquina virtual y su disco, que fue justo lo que me lió con Metasploitable, y a verificar las descargas por su hash antes de fiarme de ellas.
-
-## Lo que me queda
-
-- [ ] Añadir una víctima con Windows.
-- [ ] El pentest completo de Metasploitable2 (va en un proyecto aparte, con su informe).
-- [ ] Corregir las vulnerabilidades que encuentre (la parte de defensa).
-- [ ] Montar un IDS/IPS en pfSense.
 
 ## Aviso
 
