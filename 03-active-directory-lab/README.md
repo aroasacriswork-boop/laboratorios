@@ -1,6 +1,6 @@
 # 🏛️ Pentest de Active Directory — Laboratorio local
 
-🇪🇸 Español · *(versión en inglés pendiente)*
+🇪🇸 Español
 
 Tras el [pentest de Metasploitable2](../01-pentest-metasploitable2), quise llevar el laboratorio al terreno que domina las redes corporativas de verdad: **Windows y Active Directory**. Monté un dominio propio desde cero, lo configuré con los fallos que más se repiten en el mundo real y lo comprometí de principio a fin, situándome en la posición de un atacante que ya ha conseguido un punto de apoyo dentro de la red interna. Este trabajo forma parte de mi preparación para la **eJPTv2** y de mi portfolio.
 
