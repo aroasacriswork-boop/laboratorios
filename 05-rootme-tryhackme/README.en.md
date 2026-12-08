@@ -76,7 +76,7 @@ The catch: the panel **blocks `.php` files**. But the filter is weak and only lo
 mv shell.php shell.phtml
 ```
 
-I uploaded `shell.phtml` through the panel and the site replied with *"O arquivo foi upado com sucesso!"* (the file was uploaded successfully). Before opening it, I set a listener on Kali:
+I uploaded `shell.phtml` through the panel and the site confirmed the file had been uploaded successfully. Before opening it, I set a listener on Kali:
 
 ```bash
 nc -lvnp 4444

