@@ -12,6 +12,7 @@ Aquí documento mi aprendizaje en ciberseguridad: el montaje de mi laboratorio y
 | [01-pentest-metasploitable2](01-pentest-metasploitable2) | Pentest completo de Metasploitable2: 17 hallazgos, explotación y remediación (writeup técnico, ES/EN) |
 | [03-active-directory-lab](03-active-directory-lab) | Pentest de un dominio de Active Directory propio: AS-REP Roasting, Kerberoasting y password spraying (writeup técnico, ES/EN) |
 | [04-dc1-vulnhub](04-dc1-vulnhub) | Pentest web de DC-1 (VulnHub) a ciegas hasta root: Drupalgeddon2, inyección SQL, SUID en find y fuerza bruta SSH (writeup técnico ES/EN + informe ejecutivo PDF) |
+| [05-rootme-tryhackme](05-rootme-tryhackme) | Sala RootMe de TryHackMe hasta root: enumeración web, subida con bypass de extensión a webshell y escalada por SUID en python (writeup técnico, ES/EN) |
 
 Iré añadiendo más secciones (writeups de laboratorios, investigaciones, casos SOC) según las vaya completando.
 
