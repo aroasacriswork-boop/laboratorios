@@ -10,7 +10,8 @@ Aquí documento mi aprendizaje en ciberseguridad: el montaje de mi laboratorio y
 |---|---|
 | [00-homelab](00-homelab) | Montaje de mi laboratorio: pfSense, Kali y Metasploitable2 en una red segmentada |
 | [01-pentest-metasploitable2](01-pentest-metasploitable2) | Pentest completo de Metasploitable2: 17 hallazgos, explotación y remediación (writeup técnico, ES/EN) |
-| [03-active-directory-lab](03-active-directory-lab) | Pentest de un dominio de Active Directory propio: AS-REP Roasting, Kerberoasting y password spraying (writeup técnico, ES) |
+| [03-active-directory-lab](03-active-directory-lab) | Pentest de un dominio de Active Directory propio: AS-REP Roasting, Kerberoasting y password spraying (writeup técnico, ES/EN) |
+| [04-dc1-vulnhub](04-dc1-vulnhub) | Pentest web de DC-1 (VulnHub) a ciegas hasta root: Drupalgeddon2, inyección SQL, SUID en find y fuerza bruta SSH (writeup técnico ES/EN + informe ejecutivo PDF) |
 
 Iré añadiendo más secciones (writeups de laboratorios, investigaciones, casos SOC) según las vaya completando.
 
