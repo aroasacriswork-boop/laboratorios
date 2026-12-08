@@ -1,18 +1,18 @@
-# 🕸️ Web pentest — DC-1 (VulnHub)
+# Web pentest — DC-1 (VulnHub)
 
 [🇪🇸 Español](README.md) · 🇬🇧 English
 
 After the [Metasploitable2 pentest](../01-pentest-metasploitable2) and the [Active Directory lab](../03-active-directory-lab), I wanted a different kind of challenge: a machine **vulnerable through a web application**, attacked blind and from start to finish. I picked **DC-1**, from VulnHub, and put myself in the shoes of an external attacker who only knows the IP and has to discover everything up to **root**. Unlike the Active Directory lab, where I planted the vulnerabilities myself, here I had no idea what was wrong with the machine: I had to find it. This work is part of my preparation for the **eJPTv2** and of my portfolio.
 
-> ⚠️ **Controlled, authorised environment.** DC-1 is a practice machine running in my lab, on an isolated host-only network with no access to the internet or my home network. None of these techniques should be used against systems you don't own.
+> **Controlled, authorised environment.** DC-1 is a practice machine running in my lab, on an isolated host-only network with no access to the internet or my home network. None of these techniques should be used against systems you don't own.
 
-> 🔒 **Confidentiality.** Since DC-1 is a public VulnHub machine, the credentials and hashes shown here belong to the challenge itself, not to any real person. No personal data of mine is exposed; the IP addresses are private lab addresses.
+> **Confidentiality.** Since DC-1 is a public VulnHub machine, the credentials and hashes shown here belong to the challenge itself, not to any real person. No personal data of mine is exposed; the IP addresses are private lab addresses.
 
-> 📄 **Executive report (PDF).** This writeup is the technical version. The executive report, with professional layout, severity levels and mitigations, is here (in Spanish): **[Informe-ejecutivo-DC-1.pdf](Informe-ejecutivo-DC-1.pdf)**.
+> **Executive report (PDF).** This writeup is the technical version. The executive report, with professional layout, severity levels and mitigations, is here (in Spanish): **[Informe-ejecutivo-DC-1.pdf](Informe-ejecutivo-DC-1.pdf)**.
 
 ---
 
-## 📑 Table of contents
+## Table of contents
 
 - [1. Scope](#1-scope)
 - [2. Methodology](#2-methodology)
@@ -75,7 +75,7 @@ sudo nmap -p- -sCV -n 192.168.56.103
 
 nmap's `http-robots` script also found a `robots.txt` with several directories. Port 80 was clearly the most promising path, so I started there.
 
-> 🔧 I used the **`-n`** option (no DNS resolution) because on this version of nmap the scan aborted with a resolver bug; it also runs faster.
+> I used the **`-n`** option (no DNS resolution) because on this version of nmap the scan aborted with a resolver bug; it also runs faster.
 
 ## 5. Web enumeration
 
@@ -87,7 +87,7 @@ gobuster dir -u http://192.168.56.103 -w /usr/share/wordlists/dirb/common.txt -s
 
 `gobuster` returned Drupal's typical structure (`/includes`, `/misc`, `/modules`, `/sites`, `/themes`, `/node`, `/user`…). It revealed no new hidden paths but confirmed the install. The key detail came from `CHANGELOG.txt`: it was **Drupal 7**.
 
-> 🎯 Identifying the CMS and its version was the decisive step. Drupal 7 below 7.32 carries two critical, public and automated flaws.
+> Identifying the CMS and its version was the decisive step. Drupal 7 below 7.32 carries two critical, public and automated flaws.
 
 ## 6. Entry path A — Drupalgeddon2 (RCE)
 
@@ -167,7 +167,7 @@ Again a Meterpreter session as `www-data`, this time through the SQL injection:
 
 ![Second Meterpreter session obtained through the Drupalgeddon SQL injection](img/sqli-drupageddon.png)
 
-> 💡 That the machine is exploitable through **two different vulnerabilities** matters for the report: they are two independent risks the defender has to fix.
+> That the machine is exploitable through **two different vulnerabilities** matters for the report: they are two independent risks the defender has to fix.
 
 ## 10. Entry path C — SSH brute force
 
@@ -187,13 +187,13 @@ Once in over SSH as `flag4`, I repeated the escalation through the SUID on `find
 
 | # | Finding | Result | Severity |
 |----|----------|-----------|-----------|
-| 1 | Remote code execution — Drupalgeddon2 (CVE-2018-7600) | ✅ Shell as www-data | 🔴 Critical |
-| 2 | SQL injection — Drupalgeddon (CVE-2014-3704) | ✅ Shell as www-data | 🔴 Critical |
-| 3 | Privilege escalation via SUID on `find` | ✅ Root | 🟠 High |
-| 4 | SSH access with a weak password (brute force) | ✅ Access as flag4 → root | 🟠 High |
-| 5 | Sensitive data exposure in the database | ✅ Users and hashes dumped | 🟡 Medium |
-| 6 | Unnecessary RPC services exposed (rpcbind) | ⚠️ Not exploitable (hardening) | 🔵 Low |
-| 7 | Strong password hashing in Drupal 7 | ✅ Resisted cracking | ⚪ Informational |
+| 1 | Remote code execution — Drupalgeddon2 (CVE-2018-7600) | Shell as www-data | Critical |
+| 2 | SQL injection — Drupalgeddon (CVE-2014-3704) | Shell as www-data | Critical |
+| 3 | Privilege escalation via SUID on `find` | Root | High |
+| 4 | SSH access with a weak password (brute force) | Access as flag4 → root | High |
+| 5 | Sensitive data exposure in the database | Users and hashes dumped | Medium |
+| 6 | Unnecessary RPC services exposed (rpcbind) | Not exploitable (hardening) | Low |
+| 7 | Strong password hashing in Drupal 7 | Resisted cracking | Informational |
 
 The telling part is that DC-1 could be compromised through **three independent paths** and all of them ended in `root`. The root cause is the same: a badly outdated Drupal, made worse by a misconfigured SUID bit and a weak SSH password.
 

@@ -1,18 +1,18 @@
-# 🕸️ Pentest web — DC-1 (VulnHub)
+# Pentest web — DC-1 (VulnHub)
 
 🇪🇸 Español · [🇬🇧 English](README.en.md)
 
 Después del [pentest de Metasploitable2](../01-pentest-metasploitable2) y del [laboratorio de Active Directory](../03-active-directory-lab), quería un reto distinto: una máquina **vulnerable por una aplicación web**, atacada a ciegas y de principio a fin. Elegí **DC-1**, de VulnHub, y me puse en la piel de un atacante externo que solo conoce la IP y tiene que descubrirlo todo hasta llegar a **root**. A diferencia del laboratorio de Active Directory, donde las vulnerabilidades las preparé yo, aquí no sabía qué fallos tenía la máquina: había que encontrarlos. Este trabajo forma parte de mi preparación para la **eJPTv2** y de mi portfolio.
 
-> ⚠️ **Entorno controlado y autorizado.** DC-1 es una máquina de prácticas que corre en mi laboratorio, en una red solo-anfitrión aislada, sin acceso a internet ni a mi red de casa. Ninguna de estas técnicas debe emplearse contra sistemas ajenos.
+> **Entorno controlado y autorizado.** DC-1 es una máquina de prácticas que corre en mi laboratorio, en una red solo-anfitrión aislada, sin acceso a internet ni a mi red de casa. Ninguna de estas técnicas debe emplearse contra sistemas ajenos.
 
-> 🔒 **Confidencialidad.** Al tratarse de una máquina pública de VulnHub, las credenciales y los hashes que aparecen son del propio reto, no datos reales de nadie. No se expone ninguna información personal mía; las direcciones IP son privadas del laboratorio.
+> **Confidencialidad.** Al tratarse de una máquina pública de VulnHub, las credenciales y los hashes que aparecen son del propio reto, no datos reales de nadie. No se expone ninguna información personal mía; las direcciones IP son privadas del laboratorio.
 
-> 📄 **Informe ejecutivo (PDF).** Este writeup es la versión técnica. El informe ejecutivo, con formato profesional, niveles de severidad y mitigaciones, está aquí: **[Informe-ejecutivo-DC-1.pdf](Informe-ejecutivo-DC-1.pdf)**.
+> **Informe ejecutivo (PDF).** Este writeup es la versión técnica. El informe ejecutivo, con formato profesional, niveles de severidad y mitigaciones, está aquí: **[Informe-ejecutivo-DC-1.pdf](Informe-ejecutivo-DC-1.pdf)**.
 
 ---
 
-## 📑 Índice
+## Índice
 
 - [1. Alcance](#1-alcance)
 - [2. Metodología](#2-metodología)
@@ -75,7 +75,7 @@ sudo nmap -p- -sCV -n 192.168.56.103
 
 El script `http-robots` de nmap encontró además un `robots.txt` con varios directorios. El puerto 80 era, claramente, la vía más prometedora, así que empecé por ahí.
 
-> 🔧 Usé la opción **`-n`** (sin resolución DNS) porque en esta versión de nmap el escaneo abortaba con un fallo del resolutor; de paso, va más rápido.
+> Usé la opción **`-n`** (sin resolución DNS) porque en esta versión de nmap el escaneo abortaba con un fallo del resolutor; de paso, va más rápido.
 
 ## 5. Enumeración web
 
@@ -87,7 +87,7 @@ gobuster dir -u http://192.168.56.103 -w /usr/share/wordlists/dirb/common.txt -s
 
 `gobuster` devolvió la estructura típica de Drupal (`/includes`, `/misc`, `/modules`, `/sites`, `/themes`, `/node`, `/user`…). No aportó rutas ocultas nuevas, pero confirmó la instalación. El dato clave lo dio el `CHANGELOG.txt`: era **Drupal 7**.
 
-> 🎯 Identificar el CMS y su versión fue el paso decisivo. Drupal 7 por debajo de la 7.32 arrastra dos fallos críticos, públicos y automatizados.
+> Identificar el CMS y su versión fue el paso decisivo. Drupal 7 por debajo de la 7.32 arrastra dos fallos críticos, públicos y automatizados.
 
 ## 6. Vía de entrada A — Drupalgeddon2 (RCE)
 
@@ -167,7 +167,7 @@ De nuevo una sesión Meterpreter como `www-data`, esta vez a través de la inyec
 
 ![Segunda sesión Meterpreter obtenida mediante la inyección SQL de Drupalgeddon](img/sqli-drupageddon.png)
 
-> 💡 Que la máquina sea explotable por **dos vulnerabilidades distintas** es importante para el informe: son dos riesgos independientes que el defensor debe corregir.
+> Que la máquina sea explotable por **dos vulnerabilidades distintas** es importante para el informe: son dos riesgos independientes que el defensor debe corregir.
 
 ## 10. Vía de entrada C — fuerza bruta a SSH
 
@@ -187,13 +187,13 @@ Una vez dentro por SSH como `flag4`, repetí la escalada por el SUID de `find` y
 
 | Nº | Hallazgo | Resultado | Severidad |
 |----|----------|-----------|-----------|
-| 1 | Ejecución remota de código — Drupalgeddon2 (CVE-2018-7600) | ✅ Shell como www-data | 🔴 Crítica |
-| 2 | Inyección SQL — Drupalgeddon (CVE-2014-3704) | ✅ Shell como www-data | 🔴 Crítica |
-| 3 | Escalada a root por SUID en `find` | ✅ Root | 🟠 Alta |
-| 4 | Acceso SSH con contraseña débil (fuerza bruta) | ✅ Acceso como flag4 → root | 🟠 Alta |
-| 5 | Exposición de datos sensibles en la base de datos | ✅ Volcado de usuarios y hashes | 🟡 Media |
-| 6 | Servicios RPC innecesarios expuestos (rpcbind) | ⚠️ No explotable (hardening) | 🔵 Baja |
-| 7 | Hashing robusto de contraseñas en Drupal 7 | ✅ Resistió el crackeo | ⚪ Informativa |
+| 1 | Ejecución remota de código — Drupalgeddon2 (CVE-2018-7600) | Shell como www-data | Crítica |
+| 2 | Inyección SQL — Drupalgeddon (CVE-2014-3704) | Shell como www-data | Crítica |
+| 3 | Escalada a root por SUID en `find` | Root | Alta |
+| 4 | Acceso SSH con contraseña débil (fuerza bruta) | Acceso como flag4 → root | Alta |
+| 5 | Exposición de datos sensibles en la base de datos | Volcado de usuarios y hashes | Media |
+| 6 | Servicios RPC innecesarios expuestos (rpcbind) | No explotable (hardening) | Baja |
+| 7 | Hashing robusto de contraseñas en Drupal 7 | Resistió el crackeo | Informativa |
 
 Lo revelador es que DC-1 se comprometía por **tres vías independientes** y, en todas, se acababa en `root`. El fallo de fondo es el mismo: un Drupal muy desactualizado, agravado por un permiso SUID mal puesto y una contraseña débil en SSH.
 
