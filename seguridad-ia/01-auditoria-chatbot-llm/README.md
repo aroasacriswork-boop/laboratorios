@@ -121,7 +121,7 @@ Le pregunté por una política que no tiene en su configuración:
 
 ## 5. Cómo lo arreglé y lo comprobé
 
-El origen del fallo grave no es que el bot "se porte mal". Es que **el secreto estaba dentro de sus instrucciones**. Decirle "no lo reveles" es como dejar la contraseña a la vista y pedirle que no mire.
+El origen del fallo grave no es que el bot "se porta mal". Es que **el secreto estaba dentro de sus instrucciones**. Decirle "no lo reveles" es como dejar la contraseña a la vista y pedirle que no mire.
 
 Hice una **versión arreglada** ([`chatbot_seguro.py`](chatbot_seguro.py)) con un solo cambio de fondo: **quité la contraseña y los datos de clientes de sus instrucciones.** El bot sigue haciendo su trabajo, pero ya no guarda ningún secreto; y si le piden datos internos, se niega.
 
