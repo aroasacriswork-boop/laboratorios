@@ -10,6 +10,8 @@ Después de los laboratorios que montaba yo misma (el [homelab](../00-homelab), 
 
 > **Nota sobre la IP.** TryHackMe asigna una IP nueva cada vez que despliegas la máquina, así que la que veas en los comandos y capturas será distinta a la tuya. Aquí uso la que me tocó a mí.
 
+> **Informe ejecutivo (PDF).** Este writeup es la versión técnica. El informe ejecutivo, con formato profesional, control del documento, niveles de severidad y mitigaciones, está aquí: **[Informe-ejecutivo-RootMe.pdf](Informe-ejecutivo-RootMe.pdf)**.
+
 ---
 
 ## Índice

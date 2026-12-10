@@ -10,6 +10,8 @@ After the labs I built myself (the [homelab](../00-homelab), [Metasploitable2](.
 
 > **Note on the IP.** TryHackMe assigns a new IP every time you deploy the machine, so the one in the commands and screenshots will differ from yours. I'm using the one I got.
 
+> **Executive report (PDF).** This writeup is the technical version. The executive report, with professional layout, document control, severity levels and mitigations, is here (in Spanish): **[Informe-ejecutivo-RootMe.pdf](Informe-ejecutivo-RootMe.pdf)**.
+
 ---
 
 ## Table of contents
