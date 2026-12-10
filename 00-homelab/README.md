@@ -27,7 +27,7 @@ Lo importante es que la red de víctimas está aislada. Solo se llega a ella des
 
 Todo corre en VirtualBox, sobre mi portátil con Windows (i7-9750H y 8 GB de RAM). Con 8 GB voy algo justa, así que no tengo las cuatro encendidas a la vez.
 
-El equipo Windows Server lo monté como **controlador de dominio** para un proyecto aparte de **Active Directory**, en su propia red solo-anfitrión aislada (separada de la segmentación de pfSense). Lo documento en detalle en [03-active-directory-lab](../03-active-directory-lab).
+El equipo Windows Server lo monté como **controlador de dominio** para un proyecto aparte de **Active Directory**, en su propia red solo-anfitrión aislada (separada de la segmentación de pfSense). Lo documento en detalle en [02-active-directory-lab](../02-active-directory-lab).
 
 ## Direccionamiento
 

@@ -2,7 +2,7 @@
 
 [🇪🇸 Español](README.md) · 🇬🇧 English
 
-After the labs I built myself (the [homelab](../00-homelab), [Metasploitable2](../01-pentest-metasploitable2) and [Active Directory](../03-active-directory-lab)) and the [DC-1 web pentest](../04-dc1-vulnhub), I wanted to solve a guided **TryHackMe** room to keep practising the full chain of a web attack: **RootMe**. It's a beginner-friendly Linux machine with the tagline "Can you root me?", and it covers exactly what I want to nail down for the **eJPTv2**: web enumeration, getting a shell through a badly protected file upload, and escalating to root.
+After the labs I built myself (the [homelab](../00-homelab), [Metasploitable2](../01-pentest-metasploitable2) and [Active Directory](../02-active-directory-lab)) and the [DC-1 web pentest](../03-dc1-vulnhub), I wanted to solve a guided **TryHackMe** room to keep practising the full chain of a web attack: **RootMe**. It's a beginner-friendly Linux machine with the tagline "Can you root me?", and it covers exactly what I want to nail down for the **eJPTv2**: web enumeration, getting a shell through a badly protected file upload, and escalating to root.
 
 > **Authorised environment.** RootMe is an official TryHackMe room, meant for practice. The attack runs against the machine the platform deploys, over its VPN. None of these techniques should be used against systems you don't own.
 

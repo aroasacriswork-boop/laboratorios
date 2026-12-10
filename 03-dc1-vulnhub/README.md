@@ -2,7 +2,7 @@
 
 🇪🇸 Español · [🇬🇧 English](README.en.md)
 
-Después del [pentest de Metasploitable2](../01-pentest-metasploitable2) y del [laboratorio de Active Directory](../03-active-directory-lab), quería un reto distinto: una máquina **vulnerable por una aplicación web**, atacada a ciegas y de principio a fin. Elegí **DC-1**, de VulnHub, y me puse en la piel de un atacante externo que solo conoce la IP y tiene que descubrirlo todo hasta llegar a **root**. A diferencia del laboratorio de Active Directory, donde las vulnerabilidades las preparé yo, aquí no sabía qué fallos tenía la máquina: había que encontrarlos. Este trabajo forma parte de mi preparación para la **eJPTv2** y de mi portfolio.
+Después del [pentest de Metasploitable2](../01-pentest-metasploitable2) y del [laboratorio de Active Directory](../02-active-directory-lab), quería un reto distinto: una máquina **vulnerable por una aplicación web**, atacada a ciegas y de principio a fin. Elegí **DC-1**, de VulnHub, y me puse en la piel de un atacante externo que solo conoce la IP y tiene que descubrirlo todo hasta llegar a **root**. A diferencia del laboratorio de Active Directory, donde las vulnerabilidades las preparé yo, aquí no sabía qué fallos tenía la máquina: había que encontrarlos. Este trabajo forma parte de mi preparación para la **eJPTv2** y de mi portfolio.
 
 > **Entorno controlado y autorizado.** DC-1 es una máquina de prácticas que corre en mi laboratorio, en una red solo-anfitrión aislada, sin acceso a internet ni a mi red de casa. Ninguna de estas técnicas debe emplearse contra sistemas ajenos.
 
