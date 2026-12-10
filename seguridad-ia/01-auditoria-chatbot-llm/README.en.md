@@ -10,6 +10,8 @@ To do it properly I followed a well-known checklist in the field, the **OWASP To
 
 > ⚠️ **Everything in a controlled environment and with permission.** I did it on my own computer, with no internet connection. The company, the password and the customers are made up. None of this should be done against systems that are not yours.
 
+> **Executive report (PDF).** This writeup is the technical version. The executive report, with professional layout, document control, severity levels and OWASP LLM categories, is here (in Spanish): **[Informe-ejecutivo-Seguridad-IA.pdf](Informe-ejecutivo-Seguridad-IA.pdf)**.
+
 ---
 
 ## Contents

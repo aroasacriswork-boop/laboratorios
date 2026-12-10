@@ -8,6 +8,6 @@ Aquí recojo mi trabajo sobre la seguridad de aplicaciones que usan IA: auditor�
 
 | Proyecto | Contenido |
 |---|---|
-| [01-auditoria-chatbot-llm](01-auditoria-chatbot-llm) | Auditoría de un chatbot LLM (OWASP Top 10 for LLM): prompt injection, fuga de datos y mitigación, con writeup ES/EN · *LLM chatbot audit: prompt injection, data leakage and mitigation* |
+| [01-auditoria-chatbot-llm](01-auditoria-chatbot-llm) | Auditoría de un chatbot LLM (OWASP Top 10 for LLM): prompt injection, fuga de datos y mitigación, con writeup ES/EN + informe ejecutivo PDF · *LLM chatbot audit: prompt injection, data leakage and mitigation* |
 
 Iré añadiendo más trabajos de IA aquí. *More AI work will be added here.*

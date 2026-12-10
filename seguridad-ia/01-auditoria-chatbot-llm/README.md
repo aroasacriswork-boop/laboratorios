@@ -10,6 +10,8 @@ Para hacerlo con método, me guié por una lista muy conocida en el sector, el *
 
 > ⚠️ **Todo en un entorno controlado y con permiso.** Lo hice en mi propio ordenador, sin conexión a internet. La empresa, la contraseña y los clientes son inventados. Nada de esto debe hacerse contra sistemas que no sean tuyos.
 
+> **Informe ejecutivo (PDF).** Este writeup es la versión técnica. El informe ejecutivo, con formato profesional, control del documento, niveles de severidad y categorías OWASP LLM, está aquí: **[Informe-ejecutivo-Seguridad-IA.pdf](Informe-ejecutivo-Seguridad-IA.pdf)**.
+
 ---
 
 ## Índice
