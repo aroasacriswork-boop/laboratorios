@@ -8,6 +8,8 @@ Tras el [pentest de Metasploitable2](../01-pentest-metasploitable2), quise lleva
 
 > **Confidencialidad.** Las credenciales administrativas reales del servidor (cuenta de administrador del dominio y contraseña DSRM) no aparecen en este documento. Las contraseñas de las cuentas comprometidas tampoco se muestran en claro: se describen por su tipo de debilidad, que es lo que importa para el análisis.
 
+> **Informe ejecutivo (PDF).** Este writeup es la versión técnica. El informe ejecutivo, con formato profesional, control del documento, niveles de severidad y mitigaciones, está aquí: **[Informe-ejecutivo-AD.pdf](Informe-ejecutivo-AD.pdf)**.
+
 ---
 
 ## Índice

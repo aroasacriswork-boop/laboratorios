@@ -8,6 +8,8 @@ After the [Metasploitable2 pentest](../01-pentest-metasploitable2), I wanted to 
 
 > 🔒 **Confidentiality.** The server's real administrative credentials (domain administrator account and DSRM password) do not appear in this document. The compromised accounts' passwords are not shown in clear either: they are described by the type of weakness, which is what matters for the analysis.
 
+> **Executive report (PDF).** This writeup is the technical version. The executive report, with professional layout, document control, severity levels and mitigations, is here (in Spanish): **[Informe-ejecutivo-AD.pdf](Informe-ejecutivo-AD.pdf)**.
+
 ---
 
 ## 📑 Table of contents
