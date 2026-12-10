@@ -4,6 +4,8 @@ Monté este laboratorio para practicar pentesting por mi cuenta mientras preparo
 
 Es la base sobre la que voy montando el resto de proyectos: el pentest en sí, la corrección de las vulnerabilidades y, más adelante, detección de intrusiones.
 
+> **Informe (PDF).** Este README es la documentación técnica. La versión con formato profesional, diagrama de red, verificación del aislamiento y control del documento está aquí: **[Informe-ejecutivo-Homelab.pdf](Informe-ejecutivo-Homelab.pdf)**.
+
 ## Cómo está montada la red
 
 ```mermaid
