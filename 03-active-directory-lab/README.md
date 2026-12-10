@@ -1,16 +1,16 @@
-# 🏛️ Pentest de Active Directory — Laboratorio local
+#  Pentest de Active Directory — Laboratorio local
 
 🇪🇸 Español · [🇬🇧 English](README.en.md)
 
 Tras el [pentest de Metasploitable2](../01-pentest-metasploitable2), quise llevar el laboratorio al terreno que domina las redes corporativas de verdad: **Windows y Active Directory**. Monté un dominio propio desde cero, lo configuré con los fallos que más se repiten en el mundo real y lo comprometí de principio a fin, situándome en la posición de un atacante que ya ha conseguido un punto de apoyo dentro de la red interna. Este trabajo forma parte de mi preparación para la **eJPTv2** y de mi portfolio.
 
-> ⚠️ **Entorno controlado y autorizado.** Todo se ha hecho sobre un laboratorio propio, aislado de internet. El dominio y las cuentas son ficticios y se configuraron como vulnerables de forma deliberada, con fines didácticos. Ninguna de estas técnicas debe emplearse contra sistemas ajenos.
+>  **Entorno controlado y autorizado.** Todo se ha hecho sobre un laboratorio propio, aislado de internet. El dominio y las cuentas son ficticios y se configuraron como vulnerables de forma deliberada, con fines didácticos. Ninguna de estas técnicas debe emplearse contra sistemas ajenos.
 
-> 🔒 **Confidencialidad.** Las credenciales administrativas reales del servidor (cuenta de administrador del dominio y contraseña DSRM) no aparecen en este documento. Las contraseñas de las cuentas comprometidas tampoco se muestran en claro: se describen por su tipo de debilidad, que es lo que importa para el análisis.
+> **Confidencialidad.** Las credenciales administrativas reales del servidor (cuenta de administrador del dominio y contraseña DSRM) no aparecen en este documento. Las contraseñas de las cuentas comprometidas tampoco se muestran en claro: se describen por su tipo de debilidad, que es lo que importa para el análisis.
 
 ---
 
-## 📑 Índice
+## Índice
 
 - [1. Alcance](#1-alcance)
 - [2. Metodología](#2-metodología)
@@ -59,7 +59,7 @@ Seguí la cadena de ataque habitual en Active Directory, de principio a fin:
 
 ![Configuración del controlador de dominio en VirtualBox: Windows Server 2022 sobre un adaptador solo-anfitrión](img/entorno-dc-vm.png)
 
-> 💡 El reparto de memoria (2 GB para el servidor y 3 GB para Kali) es ajustado a propósito. Con 8 GB en el host hay que reservar unos 3 GB para el Windows anfitrión, o el sistema se queda sin memoria al tener las dos máquinas encendidas a la vez.
+>  El reparto de memoria (2 GB para el servidor y 3 GB para Kali) es ajustado a propósito. Con 8 GB en el host hay que reservar unos 3 GB para el Windows anfitrión, o el sistema se queda sin memoria al tener las dos máquinas encendidas a la vez.
 
 ## 4. Montaje del dominio
 
@@ -118,7 +118,7 @@ sudo nmap -Pn -n -sV 192.168.56.10
 | 3268 / 3269 | Catálogo global (LDAP/LDAPS) | |
 | 5985 | WinRM | Acceso remoto, si se consiguen credenciales |
 
-> 🎯 Un apunte útil: ver juntos los puertos **88 (Kerberos), 389/636 (LDAP), 3268/3269 (catálogo global) y 53 (DNS)** basta para reconocer un controlador de dominio de un vistazo.
+> Un apunte útil: ver juntos los puertos **88 (Kerberos), 389/636 (LDAP), 3268/3269 (catálogo global) y 53 (DNS)** basta para reconocer un controlador de dominio de un vistazo.
 
 **Enumeración por SMB** (con `netexec`) confirma el dominio (`Lab.local`), el sistema (Windows Server 2022) y dos detalles de seguridad que juegan a favor del servidor: la firma SMB es obligatoria (lo que cierra los ataques de *SMB relay*) y SMBv1 está desactivado (sin el protocolo antiguo que explotaba EternalBlue).
 
@@ -137,7 +137,7 @@ netsh interface ip set address name="Ethernet" static 192.168.56.10 255.255.255.
 netsh interface ip set dns name="Ethernet" static 127.0.0.1
 ```
 
-> 🔧 La lección de fondo: un controlador de dominio nunca debe depender de DHCP. Necesita IP fija y ha de apuntarse a sí mismo como DNS; de lo contrario, el dominio no funciona bien.
+>  La lección de fondo: un controlador de dominio nunca debe depender de DHCP. Necesita IP fija y ha de apuntarse a sí mismo como DNS; de lo contrario, el dominio no funciona bien.
 
 **Nmap abortaba al escanear.** El escaneo moría con un `Assertion 'new_reqs.empty()' failed` en su resolutor DNS, un fallo conocido de la versión 7.991. Se evita con el parámetro **`-n`**, que le indica a nmap que no haga resolución de nombres; de paso, el escaneo va más rápido.
 
@@ -207,7 +207,7 @@ john --wordlist=/usr/share/wordlists/rockyou.txt kerberoast.txt
 
 **Resultado:** la contraseña de `svc_sql` se recuperó al instante; figuraba entre las más comunes de los diccionarios públicos.
 
-> ⚠️ `GetNPUsers` (AS-REP Roasting) y `GetUserSPNs` (Kerberoasting) se parecen mucho en el nombre, pero hacen cosas distintas. Conviene no confundirlas.
+>  `GetNPUsers` (AS-REP Roasting) y `GetUserSPNs` (Kerberoasting) se parecen mucho en el nombre, pero hacen cosas distintas. Conviene no confundirlas.
 
 **Impacto:** una cuenta de servicio con SPN y contraseña débil es un objetivo prioritario. Suelen tener más privilegios que un usuario corriente, de modo que comprometerlas acerca bastante al control total del dominio.
 
