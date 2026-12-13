@@ -58,8 +58,8 @@ Dos redes NAT de VirtualBox, segmentadas. El puente tiene una tarjeta en cada un
 
 ```mermaid
 graph LR
-    Kali["Kali · atacante<br/>10.0.2.15"] -->|"red-dmz 10.0.2.0/24<br/>① RCE ProFTPD"| Puente["PUENTE · Basic Pentesting 1<br/>10.0.2.3 / 10.0.3.3<br/>dual-homed"]
-    Puente -->|"red-interna 10.0.3.0/24<br/>② pivote"| Toppo["Toppo 1 · víctima interna<br/>10.0.3.4"]
+    Kali[Kali · atacante<br/>10.0.2.15] -->|red-dmz 10.0.2.0/24<br/>1 · RCE ProFTPD| Puente[PUENTE · Basic Pentesting 1<br/>10.0.2.3 / 10.0.3.3<br/>dual-homed]
+    Puente -->|red-interna 10.0.3.0/24<br/>2 · pivote| Toppo[Toppo 1 · víctima interna<br/>10.0.3.4]
     Kali -. sin ruta directa .-> Toppo
 ```
 
