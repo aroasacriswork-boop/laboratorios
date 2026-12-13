@@ -23,7 +23,7 @@ Después del [pentest de Metasploitable2](../01-pentest-metasploitable2), del [l
 - [7. Reconocimiento de la máquina interna](#7-reconocimiento-de-la-máquina-interna)
 - [8. Acceso a la interna — listado de directorio y credenciales](#8-acceso-a-la-interna--listado-de-directorio-y-credenciales)
 - [9. Escalada a root — SUID en python](#9-escalada-a-root--suid-en-python)
-- [10. Post-explotación y borrado de huellas](#10-post-explotación-y-borrado-de-huellas)
+- [10. Post-explotación y rastro forense](#10-post-explotación-y-rastro-forense)
 - [11. Resumen de hallazgos](#11-resumen-de-hallazgos)
 - [12. Recomendaciones y mitigaciones](#12-recomendaciones-y-mitigaciones)
 - [13. Conclusiones](#13-conclusiones)
@@ -48,7 +48,7 @@ Seguí la cadena completa de un ataque con movimiento lateral:
 3. **Pivoting** — montar una ruta y un proxy para alcanzar la red interna.
 4. **Reconocimiento y explotación** de la máquina interna a través del pivote.
 5. **Escalada de privilegios** en la interna hasta `root`.
-6. **Post-explotación** — botín, y borrado de huellas con su lectura defensiva.
+6. **Post-explotación** — botín y rastro forense, con su lectura defensiva.
 
 El hilo conductor es que la víctima interna solo existe para el atacante **después** de tomar el puente: ese es el objetivo del pivoting.
 
@@ -198,9 +198,9 @@ id
 
 La `flag` de root estaba en `/root/flag.txt`. **Objetivo cumplido: root en una máquina que Kali nunca llegó a ver directamente.**
 
-## 10. Post-explotación y borrado de huellas
+## 10. Post-explotación y rastro forense
 
-**Botín.** Ya como root, comprobé que Toppo solo tiene una tarjeta de red (`eth0`, `10.0.3.4`): no abre una tercera red, así que no hay doble pivot. Volqué `/etc/shadow` y crackeé el hash de root (`$6$`, SHA-512 crypt) con **John + rockyou** — cayó, porque era una contraseña débil.
+**Botín.** Ya como root, comprobé que Toppo solo tiene una tarjeta de red (`eth0`, `10.0.3.4`): no abre una tercera red, así que no hay doble pivot. Volqué `/etc/shadow` y crackeé el hash de root (`$6$`, SHA-512 crypt) con **John + rockyou** — cayó, porque era una contraseña débil. Esto **no fue una vía de acceso** (ya era root por el SUID, F4), sino un hallazgo de **higiene de credenciales**: una contraseña así, si se reutiliza, abre la puerta a otros sistemas y a la persistencia.
 
 **El rastro apunta al puente, no a Kali.** Como el ataque a Toppo salió del puente, sus logs culpan al puente (`10.0.3.3`), no a mi Kali:
 
@@ -223,7 +223,7 @@ grep sshd /var/log/auth.log
 | F4 | Escalada a root por SUID en `python2.7` | Root en la interna | 7.8 | Alta |
 | F5 | Contraseña de root débil (crackeable con rockyou) | Hash de root roto offline | 5.9 | Media |
 
-\* *F2 es un riesgo arquitectónico; la puntuación es una valoración propia, no un CVE con vector oficial.*
+\* *F2 es un riesgo arquitectónico; la puntuación es una valoración propia (estimación didáctica sobre un laboratorio), no un CVE con vector oficial. F5 se obtiene ya con root: es un hallazgo de higiene de credenciales, no una vía de escalada.*
 
 ## 12. Recomendaciones y mitigaciones
 
