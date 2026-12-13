@@ -12,6 +12,7 @@ Aquí documento mi aprendizaje en ciberseguridad: el montaje de mi laboratorio y
 | [01-pentest-metasploitable2](01-pentest-metasploitable2) | Pentest completo de Metasploitable2: 17 hallazgos, explotación y remediación (writeup técnico ES/EN + informe ejecutivo PDF) |
 | [02-active-directory-lab](02-active-directory-lab) | Pentest de un dominio de Active Directory propio: AS-REP Roasting, Kerberoasting y password spraying (writeup técnico ES/EN + informe ejecutivo PDF) |
 | [03-dc1-vulnhub](03-dc1-vulnhub) | Pentest web de DC-1 (VulnHub) a ciegas hasta root: Drupalgeddon2, inyección SQL, SUID en find y fuerza bruta SSH (writeup técnico ES/EN + informe ejecutivo PDF) |
+| [05-pivoting-lab](05-pivoting-lab) | Pentest con pivoting: comprometer un host puente y, a través de él, atacar una máquina interna aislada que Kali no ve (backdoor de ProFTPD, autoroute + SOCKS, SUID en python), writeup técnico + informe ejecutivo PDF |
 | [seguridad-ia](seguridad-ia) | Seguridad de aplicaciones con IA: auditoría de un chatbot LLM siguiendo el OWASP Top 10 for LLM (prompt injection, fuga de datos y mitigación), writeup ES/EN + informe ejecutivo PDF |
 
 Iré añadiendo más secciones (writeups de laboratorios, investigaciones, casos SOC) según las vaya completando.
