@@ -87,7 +87,7 @@ gobuster dir -u http://192.168.56.103 -w /usr/share/wordlists/dirb/common.txt -s
 
 `gobuster` devolvió la estructura típica de Drupal (`/includes`, `/misc`, `/modules`, `/sites`, `/themes`, `/node`, `/user`…). No aportó rutas ocultas nuevas, pero confirmó la instalación. El dato clave lo dio el `CHANGELOG.txt`: era **Drupal 7**.
 
-> Identificar el CMS y su versión fue el paso decisivo. Drupal 7 por debajo de la 7.32 arrastra dos fallos críticos, públicos y automatizados.
+> Identificar el CMS y su versión fue el paso decisivo. El Drupal 7 instalado está por debajo de los dos umbrales parcheados —7.58 para Drupalgeddon2 y 7.32 para la inyección SQL—, lo que lo deja expuesto a dos fallos críticos, públicos y automatizados.
 
 ## 6. Vía de entrada A — Drupalgeddon2 (RCE)
 

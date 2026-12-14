@@ -87,7 +87,7 @@ gobuster dir -u http://192.168.56.103 -w /usr/share/wordlists/dirb/common.txt -s
 
 `gobuster` returned Drupal's typical structure (`/includes`, `/misc`, `/modules`, `/sites`, `/themes`, `/node`, `/user`…). It revealed no new hidden paths but confirmed the install. The key detail came from `CHANGELOG.txt`: it was **Drupal 7**.
 
-> Identifying the CMS and its version was the decisive step. Drupal 7 below 7.32 carries two critical, public and automated flaws.
+> Identifying the CMS and its version was the decisive step. The installed Drupal 7 is below both patched thresholds —7.58 for Drupalgeddon2 and 7.32 for the SQL injection—, leaving it exposed to two critical, public and automated flaws.
 
 ## 6. Entry path A — Drupalgeddon2 (RCE)
 
